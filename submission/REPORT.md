@@ -3,7 +3,7 @@
 Nhóm: Nguyễn Vũ Thanh Long (nhóm 1 người) · Máy: Mac M1 Max 64 GB, Apple MPS, fp32 · Adapter: live do nhóm train
 Đường: LogiX (dữ liệu và benchmark có sẵn) · Model: Qwen/Qwen3-0.6B
 Repo: K5-L3A-Track3-Day21-NguyenVuThanhLong-2A202603635-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: LINK_TODO (adapter 39 MB ở `adapters/n21-lora`, GGUF ở `out/*.gguf`; không commit, link Drive/HF sẽ ghi ở đây trước khi nộp) · Công cụ AI đã dùng: Claude Code (Claude Sonnet 5.5) để chạy lệnh, sửa lỗi bộ nhớ khi train và soạn bản nháp báo cáo; mọi con số lấy từ `results/`.
+Link adapter / GGUF: https://drive.google.com/drive/folders/1O1_HUoNQUkXll0i5a3lXJ3nTyt0BZ1Jl?usp=sharing (adapter LoRA 39 MB, GGUF Q8_0 và Q4_K_M; không commit vào repo) · Công cụ AI đã dùng: Claude Code (Claude Sonnet 5.5) để chạy lệnh, sửa lỗi bộ nhớ khi train và soạn bản nháp báo cáo; mọi con số lấy từ `results/`.
 
 ## 1 · Mask audit
 Chỉ quyết định cuối của mỗi dòng mang loss: một khối `<tool_call>…</tool_call>` cùng `<|im_end|>`, 37 / 1194 token (3.1%) ở dòng A-0002 bước 3/4. System prompt, câu hỏi, các lượt trước và mọi `<tool_response>` là context xám, vì tool result là lời của thế giới và nếu đặt loss lên đó model sẽ học tự bịa observation. Mode `everything` cho 100% token nên gradient của một quyết định bị pha loãng bởi prompt lặp lại; mỗi quyết định một dòng đảm bảo prompt inference là prefix của text train (render cả trajectory một lần thì chỉ 1/4 lượt đúng).

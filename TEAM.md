@@ -4,7 +4,7 @@ Tên nhóm: NguyenVuThanhLong (nhóm 1 người, bài cá nhân) · Lớp: L3A �
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | Nguyễn Vũ Thành Long (trưởng nhóm) | 2A202603635 | Làm toàn bộ CP1–CP4 và viết báo cáo | chưa |
+| 1 | Nguyễn Vũ Thành Long (trưởng nhóm) | 2A202603635 | Làm toàn bộ CP1–CP4 và viết báo cáo | có |
 
 Nhóm 1 người chỉ cần điền dòng 1. Xoá các dòng không dùng.
 

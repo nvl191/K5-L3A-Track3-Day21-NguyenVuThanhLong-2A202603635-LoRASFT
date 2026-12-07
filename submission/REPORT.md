@@ -1,6 +1,6 @@
 # LAB 21 · Báo cáo (1 trang)
 
-Nhóm: Nguyễn Vũ Thanh Long (nhóm 1 người) · Máy: Mac M1 Max 64 GB, Apple MPS, fp32 · Adapter: live do nhóm train
+Nhóm: Nguyễn Vũ Thành Long (nhóm 1 người) · Máy: Mac M1 Max 64 GB, Apple MPS, fp32 · Adapter: live do nhóm train
 Đường: LogiX (dữ liệu và benchmark có sẵn) · Model: Qwen/Qwen3-0.6B
 Repo: K5-L3A-Track3-Day21-NguyenVuThanhLong-2A202603635-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
 Link adapter / GGUF: https://drive.google.com/drive/folders/1O1_HUoNQUkXll0i5a3lXJ3nTyt0BZ1Jl?usp=sharing (adapter LoRA 39 MB, GGUF Q8_0 và Q4_K_M; không commit vào repo) · Công cụ AI đã dùng: Claude Code (Claude Sonnet 5.5) để chạy lệnh, sửa lỗi bộ nhớ khi train và soạn bản nháp báo cáo; mọi con số lấy từ `results/`.

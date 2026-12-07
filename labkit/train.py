@@ -149,6 +149,18 @@ def train(cfg: Config) -> dict:
                 eta = (time.time() - t0) / max(1, state.global_step) * (steps - state.global_step)
                 print(f"  step {state.global_step}/{steps}  loss {logs['loss']:.4f}  eta {eta / 60:.1f} min", flush=True)
 
+    class FreeCache(TrainerCallback):
+        """MPS only: with variable-length rows the MPS allocator keeps every shape it has seen (a 64 GB
+        process for a 0.6B model, then swap, then 6 min/step). Releasing the cache each optimizer step
+        keeps memory flat and does not change the maths."""
+        def on_step_end(self, args, state, control, **kw):
+            if dev.device == "mps":
+                import gc
+                gc.collect()
+                torch.mps.empty_cache()
+
+        on_substep_end = on_step_end     # also after each micro-batch (8 per optimizer step)
+
     args = TrainingArguments(
         output_dir=str(ROOT / cfg.out / "_ckpt"), per_device_train_batch_size=bs,
         gradient_accumulation_steps=accum, learning_rate=cfg.lr, num_train_epochs=cfg.epochs,
@@ -157,7 +169,7 @@ def train(cfg: Config) -> dict:
         use_cpu=dev.device == "cpu", remove_unused_columns=False, dataloader_pin_memory=False,
     )
     trainer = Trainer(model=model, args=args, train_dataset=ds, data_collator=Collator(tok.pad_token_id),
-                      callbacks=[Log()])
+                      callbacks=[Log(), FreeCache()])
     t0 = time.time()
     trainer.train()
     wall = time.time() - t0
